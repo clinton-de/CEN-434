@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Venus Store</title>
+<style>
+    /* Styling for the page */
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f5f5f5;
+        color: #333;
+    }
+    header {
+        background-color: #d2b48c;
+        color: #fff;
+        text-align: center;
+        padding: 1rem;
+    }
+    .container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+    .product {
+        border: 1px solid #ccc;
+        padding: 10px;
+        margin-bottom: 10px;
+        background-color: #fff;
+    }
+    .product img {
+        max-width: 100px;
+        display: block;
+        margin: 0 auto 10px;
+    }
+    .price {
+        font-weight: bold;
+    }
+    .quantity-label {
+        font-weight: bold;
+    }
+    #totalPrice {
+        font-size: 1.2rem;
+        margin-top: 20px;
+    }
+    .quantity-buttons {
+        display: flex;
+        justify-content: center;
+        margin-top: 5px;
+    }
+    .quantity-buttons button {
+        background-color: #f7f7f7;
+        border: 1px solid #ccc;
+        padding: 5px 10px;
+        margin: 0 5px;
+        cursor: pointer;
+    }
+</style>
+</head>
+<body>
+<header>
+    <h1>Venus Store</h1>
+</header>
+<div class="container">
+    <div class="product" data-price="100">
+        <img src="images\lan cable.jpg" alt="Product 1">
+        <h2>LAN cable</h2>
+        <p>Used to create Local Area Network</p>
+        <p>Price: $<span class="price">100</span></p>
+        <button class="add-to-cart">Add to Cart</button>
+        <div class="quantity-label">Quantity: <span class="quantity">0</span></div>
+        <div class="quantity-buttons">
+            <button class="plus">+</button>
+            <button class="minus" disabled>-</button>
+        </div>
+    </div>
+    
+    <div class="product" data-price="150">
+        <img src="images\cable tester.jpg" alt="Product 2">
+        <h2>Cable tester</h2>
+        <p>Used to test if the LAN cable is properly done</p>
+        <p>Price: $<span class="price">150</span></p>
+        <button class="add-to-cart">Add to Cart</button>
+        <div class="quantity-label">Quantity: <span class="quantity">0</span></div>
+        <div class="quantity-buttons">
+            <button class="plus">+</button>
+            <button class="minus" disabled>-</button>
+        </div>
+    </div>
+    
+    <div class="product" data-price="400">
+        <img src="images\power station.jpg" alt="Product 3">
+        <h2>Power Station</h2>
+        <p>This is an alternate, portable source of power to carry out heavy duty work.</p>
+        <p>Price: $<span class="price">400</span></p>
+        <button class="add-to-cart">Add to Cart</button>
+        <div class="quantity-label">Quantity: <span class="quantity">0</span></div>
+        <div class="quantity-buttons">
+            <button class="plus">+</button>
+            <button class="minus" disabled>-</button>
+        </div>
+    </div>
+    
+    <div class="product" data-price="200">
+        <img src="images\ups.jpg" alt="Product 4">
+        <h2>UPS</h2>
+        <p>Used to provide power incase of power outage</p>
+        <p>Price: $<span class="price">200</span></p>
+        <button class="add-to-cart">Add to Cart</button>
+        <div class="quantity-label">Quantity: <span class="quantity">0</span></div>
+        <div class="quantity-buttons">
+            <button class="plus">+</button>
+            <button class="minus" disabled>-</button>
+        </div>
+    </div>
+    
+    <button id="resetButton">Reset</button>
+    
+    <div id="totalPrice"></div>
+</div>
+
+<script>
+    const products = document.querySelectorAll('.product');
+    const resetButton = document.getElementById('resetButton');
+    let totalPrice = 0;
+
+    products.forEach(product => {
+        const price = parseInt(product.getAttribute('data-price'));
+        let quantity = 0;
+        let amount = 0;
+
+        const addButton = product.querySelector('.add-to-cart');
+        const plusButton = product.querySelector('.plus');
+        const minusButton = product.querySelector('.minus');
+        const quantityLabel = product.querySelector('.quantity');
+        
+        addButton.addEventListener('click', () => {
+            addButton.disabled = true;
+            plusButton.disabled = false;
+            minusButton.disabled = false;
+            amount = price * quantity;
+            totalPrice += amount;
+            document.getElementById('totalPrice').innerText = `Total Price: $${totalPrice}`;
+        });
+
+        plusButton.addEventListener('click', () => {
+            quantity++;
+            quantityLabel.textContent = quantity;
+            amount = price * quantity;
+            totalPrice += price;
+            document.getElementById('totalPrice').innerText = `Total Price: $${totalPrice}`;
+        });
+
+        minusButton.addEventListener('click', () => {
+            if (quantity > 0) {
+                quantity--;
+                quantityLabel.textContent = quantity;
+                amount = price * quantity;
+                totalPrice -= price;
+                document.getElementById('totalPrice').innerText = `Total Price: $${totalPrice}`;
+            }
+        });
+    });
+
+    resetButton.addEventListener('click', () => {
+        totalPrice = 0;
+        document.getElementById('totalPrice').innerText = '';
+        products.forEach(product => {
+            product.querySelector('.quantity').textContent = 0;
+            product.querySelector('.add-to-cart').disabled = false;
+            product.querySelector('.plus').disabled = true;
+            product.querySelector('.minus').disabled = true;
+        });
+    });
+</script>
+</body>
+</html>
